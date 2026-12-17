@@ -1,0 +1,7 @@
+.logo {
+  display: block;
+  width: auto;
+  aspect-ratio: 684 / 191;
+  object-fit: contain;
+  user-select: none;
+}

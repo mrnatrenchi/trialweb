@@ -1,0 +1,179 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: var(--tracking-snug);
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-fast) var(--ease-architectural),
+    border-color var(--duration-fast) var(--ease-architectural),
+    color var(--duration-fast) var(--ease-architectural),
+    box-shadow var(--duration-base) var(--ease-architectural),
+    transform var(--duration-fast) var(--ease-architectural);
+}
+
+.button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Signature Capsule + Circular Arrow Badge Motif */
+.arrowCircle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: transform var(--duration-fast) var(--ease-architectural);
+}
+
+.button:hover:not(:disabled) .arrowCircle {
+  transform: translate(1px, -1px);
+}
+
+/* Sizes */
+.sm {
+  min-height: 40px;
+  padding: 0.35rem 1rem;
+  font-size: var(--text-sm);
+}
+
+.sm.withArrow {
+  padding: 0.25rem 0.3rem 0.25rem 1.05rem;
+}
+
+.sm .arrowCircle {
+  width: 28px;
+  height: 28px;
+}
+
+.md {
+  min-height: 46px;
+  padding: 0.5rem 1.25rem;
+  font-size: var(--text-sm);
+}
+
+.md.withArrow {
+  padding: 0.3rem 0.35rem 0.3rem 1.35rem;
+}
+
+.md .arrowCircle {
+  width: 32px;
+  height: 32px;
+}
+
+.lg {
+  min-height: 52px;
+  padding: 0.6rem 1.5rem;
+  font-size: var(--text-base);
+}
+
+.lg.withArrow {
+  padding: 0.35rem 0.4rem 0.35rem 1.55rem;
+}
+
+.lg .arrowCircle {
+  width: 36px;
+  height: 36px;
+}
+
+/* Primary — Exact 4path.svg Cobalt (#000E80) -> Midnight Navy (#00094F) */
+.primary {
+  background-color: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--text-inverse);
+  box-shadow: var(--shadow-card);
+}
+
+.primary .arrowCircle {
+  background-color: var(--bg-surface);
+  color: var(--accent-primary);
+}
+
+.primary:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Secondary — Crisp White Pill with Structural Hairline */
+.secondary {
+  background-color: var(--bg-surface);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-xs);
+}
+
+.secondary .arrowCircle {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.secondary:hover:not(:disabled) {
+  background-color: var(--accent-subtle);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.secondary:hover:not(:disabled) .arrowCircle {
+  background-color: var(--accent-primary);
+  color: var(--text-inverse);
+}
+
+/* Ghost */
+.ghost {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--text-primary);
+}
+
+.ghost:hover:not(:disabled) {
+  background-color: var(--accent-subtle);
+  color: var(--accent-primary);
+}
+
+/* Inverse — High-Contrast White Capsule on #00094F Structural Anchor Surface */
+.inverse {
+  background-color: var(--bg-surface);
+  border-color: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-card);
+}
+
+.inverse .arrowCircle {
+  background-color: var(--accent-primary);
+  color: var(--text-inverse);
+}
+
+.inverse:hover:not(:disabled) {
+  background-color: var(--accent-subtle);
+  border-color: var(--accent-subtle);
+  color: var(--accent-primary);
+}
+
+.inverse:focus-visible {
+  outline: 2px solid var(--text-inverse);
+  outline-offset: 2px;
+}

@@ -1,0 +1,19 @@
+.notice {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  padding: 0.16rem 0.56rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  color: var(--accent-primary);
+  background-color: var(--accent-subtle);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-xs);
+}
+
+.dark {
+  color: var(--text-inverse);
+  background-color: var(--bg-structural);
+  border-color: var(--border-inverse-strong);
+}

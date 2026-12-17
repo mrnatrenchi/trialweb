@@ -1,0 +1,336 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  height: var(--nav-height);
+  background-color: var(--bg-nav-surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+  transition:
+    height var(--duration-base) var(--ease-architectural),
+    transform var(--duration-base) var(--ease-architectural),
+    background-color var(--duration-fast) var(--ease-architectural),
+    box-shadow var(--duration-base) var(--ease-architectural);
+}
+
+.scrolled {
+  height: var(--nav-height-scrolled);
+  background-color: rgba(255, 255, 255, 0.94);
+  box-shadow: var(--shadow-card);
+}
+
+.hidden {
+  transform: translateY(-100%);
+}
+
+/* Keep header visible when keyboard focus lands inside it */
+.header:focus-within {
+  transform: translateY(0);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  height: calc(var(--nav-height) - 1px);
+  transition: height var(--duration-base) var(--ease-architectural);
+}
+
+.scrolled .inner {
+  height: calc(var(--nav-height-scrolled) - 1px);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  padding-block: var(--space-1);
+  border-radius: var(--radius-xs);
+}
+
+.desktopNav {
+  display: flex;
+  align-items: center;
+}
+
+/* Signature Floating Capsule Navigation Bar */
+.navPill {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 4px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-xs);
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.42rem 0.95rem;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text-secondary);
+  border-radius: var(--radius-pill);
+  transition:
+    color var(--duration-fast) var(--ease-architectural),
+    background-color var(--duration-fast) var(--ease-architectural);
+}
+
+.navLink:hover {
+  color: var(--accent-primary);
+  background-color: var(--accent-subtle);
+}
+
+.active {
+  background-color: var(--accent-primary);
+  color: var(--text-inverse);
+}
+
+.active:hover {
+  background-color: var(--accent-hover);
+  color: var(--text-inverse);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.menuToggle {
+  display: none;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.48rem 0.9rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  transition:
+    border-color var(--duration-fast) var(--ease-architectural),
+    background-color var(--duration-fast) var(--ease-architectural);
+}
+
+.menuToggle:hover {
+  border-color: var(--accent-primary);
+  background-color: var(--accent-subtle);
+}
+
+.menuLabel {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+}
+
+.menuLines {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 16px;
+  height: 16px;
+}
+
+.line {
+  display: block;
+  width: 16px;
+  height: 1.5px;
+  background-color: var(--text-primary);
+  transition: transform var(--duration-fast) var(--ease-architectural);
+}
+
+.lineTopOpen {
+  transform: translateY(3.25px) rotate(45deg);
+}
+
+.lineBotOpen {
+  transform: translateY(-3.25px) rotate(-45deg);
+}
+
+/* Solid Cobalt Scroll Progress Hairline */
+.progressTrack {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background-color: transparent;
+  pointer-events: none;
+}
+
+.progressFill {
+  width: 100%;
+  height: 100%;
+  background-color: var(--accent-primary);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+/* Right-Aligned Floating Mobile Drawer */
+.mobileBackdrop {
+  position: fixed;
+  inset: var(--nav-height-scrolled) 0 0 0;
+  z-index: var(--z-drawer);
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--space-4);
+  background-color: rgba(0, 9, 79, 0.28);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.mobileBackdrop[hidden] {
+  display: none;
+}
+
+.mobileDrawer {
+  width: min(300px, 84vw);
+  height: fit-content;
+  max-height: calc(100vh - var(--nav-height) - 2rem);
+  overflow-y: auto;
+  padding: var(--space-4);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
+  animation: panelEnter var(--duration-base) var(--ease-smooth);
+}
+
+.mobileList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.mobileLink {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--text-primary);
+  transition:
+    background-color var(--duration-fast) var(--ease-architectural),
+    color var(--duration-fast) var(--ease-architectural);
+}
+
+.mobileLink:hover {
+  background-color: var(--accent-subtle);
+  color: var(--accent-primary);
+}
+
+.mobileLinkActive {
+  background-color: var(--accent-primary);
+  color: var(--text-inverse);
+}
+
+.mobileLinkActive .mobileIndex {
+  color: var(--text-inverse-muted);
+}
+
+.mobileIndex {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--accent-primary);
+}
+
+.mobileCtaWrap {
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.mobileCta {
+  width: 100%;
+  justify-content: space-between;
+}
+
+/* Signature Capsule Back-to-Top Floating Pill */
+.backToTopFab {
+  position: fixed;
+  right: var(--space-6);
+  bottom: var(--space-6);
+  z-index: var(--z-floating);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.3rem 0.32rem 0.3rem 0.95rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  box-shadow: var(--shadow-card-hover);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition:
+    opacity var(--duration-base) var(--ease-architectural),
+    transform var(--duration-base) var(--ease-architectural),
+    border-color var(--duration-fast) var(--ease-architectural),
+    background-color var(--duration-fast) var(--ease-architectural);
+}
+
+.backToTopVisible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.backToTopFab:hover {
+  background-color: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--text-inverse);
+  transform: translateY(-2px);
+}
+
+.fabCircle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-primary);
+  color: var(--text-inverse);
+  font-size: 0.85rem;
+  transition:
+    background-color var(--duration-fast) var(--ease-architectural),
+    color var(--duration-fast) var(--ease-architectural);
+}
+
+.backToTopFab:hover .fabCircle {
+  background-color: var(--bg-surface);
+  color: var(--accent-primary);
+}
+
+.fabLabel {
+  line-height: 1;
+}
+
+@media (max-width: 900px) {
+  .desktopNav,
+  .desktopCta {
+    display: none;
+  }
+
+  .menuToggle {
+    display: inline-flex;
+  }
+
+  .backToTopFab {
+    right: var(--space-4);
+    bottom: var(--space-4);
+  }
+}
